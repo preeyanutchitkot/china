@@ -29,7 +29,7 @@
     <section id="homeView" class="view active">
       <div class="hero">
         <div class="hero-copy">
-          <span class="eyebrow">บทเรียนจากโน้ตของคุณ · 90 รายการ</span>
+          <span class="eyebrow">บทเรียนจากโน้ตของคุณ · <b id="heroTotal">0</b> รายการ</span>
           <h1>พูดจีนให้<br><em>คล่องปาก</em></h1>
           <p>เรียนคำศัพท์ทุกคำ จำประโยคที่ใช้จริง แล้วทดสอบจนตอบได้ทันที</p>
           <button class="primary-btn" data-go="learn">เริ่มเรียนเลย <span>→</span></button>
@@ -110,16 +110,26 @@
         <button class="back-btn" data-go="home">← กลับ</button>
         <div class="quiz-seal">试</div><span class="eyebrow">แบบทดสอบ</span>
         <h2>พร้อมวัดความจำหรือยัง?</h2>
-        <p>ข้อสอบ 15 ข้อ สุ่มจากคำศัพท์และประโยคทั้งหมด<br>ตอบแล้วรู้ผลทันที พร้อมคำอ่านไทย</p>
-        <div class="quiz-options">
-          <label><input type="radio" name="quizMode" value="mix" checked><span><b>รวมทุกหมวด</b><small>คำศัพท์ + ประโยค</small></span></label>
-          <label><input type="radio" name="quizMode" value="word"><span><b>คำศัพท์ล้วน</b><small>จีน พินอิน ความหมาย</small></span></label>
-          <label><input type="radio" name="quizMode" value="phrase"><span><b>ประโยคล้วน</b><small>บทสนทนาและการใช้งาน</small></span></label>
+        <p>เลือกหมวด จำนวนข้อ และรูปแบบได้เอง<br>จะฝึกสั้น ๆ หรือทดสอบยาวครบทุกคำก็ได้</p>
+        <div class="quiz-builder">
+          <label><span>หมวดบทเรียน</span><select id="quizCategory"></select></label>
+          <label><span>จำนวนข้อ</span><select id="quizAmount">
+            <option value="10">10 ข้อ</option><option value="20">20 ข้อ</option>
+            <option value="30">30 ข้อ</option><option value="50">50 ข้อ</option>
+            <option value="all">ทั้งหมดในหมวด</option>
+          </select></label>
+          <label><span>รูปแบบคำถาม</span><select id="quizQuestionMode">
+            <option value="mix">สุ่มผสมทุกแบบ</option>
+            <option value="meaning">ดูภาษาจีน เลือกความหมาย</option>
+            <option value="pinyin">ดูภาษาจีน เลือกพินอิน</option>
+            <option value="hanzi">ดูความหมาย เลือกภาษาจีน</option>
+          </select></label>
+          <div class="quiz-selection-summary"><span>ชุดที่เลือก</span><b id="quizSelectionText">รวมทั้งหมด · 10 ข้อ</b></div>
         </div>
-        <button class="primary-btn" id="startQuiz">เริ่มทำ 15 ข้อ <span>→</span></button>
+        <button class="primary-btn" id="startQuiz">เริ่มทดสอบ <span>→</span></button>
       </div>
       <div id="quizGame" class="quiz-game hidden">
-        <div class="quiz-top"><button class="back-btn" id="quitQuiz">× ออกจากควิซ</button><span id="quizStep">ข้อ 1 / 15</span><span class="score-chip">คะแนน <b id="liveScore">0</b></span></div>
+        <div class="quiz-top"><button class="back-btn" id="quitQuiz">× ออกจากควิซ</button><span id="quizStep">ข้อ 1</span><span class="score-chip">คะแนน <b id="liveScore">0</b></span></div>
         <div class="quiz-line"><i id="quizBar"></i></div>
         <article class="question-card">
           <span class="question-type" id="questionType"></span>
