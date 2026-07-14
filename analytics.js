@@ -36,14 +36,6 @@
     return;
   }
 
-  const tag = document.createElement('script');
-  tag.async = true;
-  tag.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
-  document.head.appendChild(tag);
-
-  window.gtag('js', new Date());
-  window.gtag('config', measurementId, {
-    send_page_view: false,
-    allow_google_signals: false,
-  });
+  // The official Google tag is loaded in <head>. This file adds SPA page views
+  // and learning events without configuring the same tag a second time.
 })();
