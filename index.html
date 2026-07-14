@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#b91c1c" />
+  <title>赤课堂 — ห้องเรียนจีน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;700;900&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="หน้าแรก">
+      <span class="brand-mark">赤</span>
+      <span><strong>赤课堂</strong><small>ห้องเรียนจีน</small></span>
+    </a>
+    <div class="header-progress">
+      <span id="progressLabel">เริ่มเรียนวันนี้</span>
+      <div class="progress-track"><i id="globalProgress"></i></div>
+    </div>
+    <div class="streak">🔥 <strong id="streakCount">0</strong><span>วัน</span></div>
+  </header>
+
+  <main>
+    <section id="homeView" class="view active">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">บทเรียนจากโน้ตของคุณ · 90 รายการ</span>
+          <h1>พูดจีนให้<br><em>คล่องปาก</em></h1>
+          <p>เรียนคำศัพท์ทุกคำ จำประโยคที่ใช้จริง แล้วทดสอบจนตอบได้ทันที</p>
+          <button class="primary-btn" data-go="learn">เริ่มเรียนเลย <span>→</span></button>
+        </div>
+        <div class="hero-card-wrap">
+          <div class="stamp">每日<br>练习</div>
+          <article class="hero-card">
+            <span class="card-label">คำประจำวันนี้</span>
+            <div class="big-hanzi">不客气</div>
+            <div class="big-pinyin">bú kèqi</div>
+            <div class="thai-meaning">ไม่เป็นไร / ไม่ต้องเกรงใจ</div>
+            <button class="sound-btn" data-speak="不客气" aria-label="ฟังเสียง">▶ <span>ฟังเสียง</span></button>
+          </article>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div><span class="eyebrow">เลือกเส้นทาง</span><h2>วันนี้อยากฝึกอะไร?</h2></div>
+        <span class="date-chip" id="todayDate"></span>
+      </div>
+      <div class="mode-grid">
+        <button class="mode-card learn" data-go="learn">
+          <span class="mode-no">01</span><span class="mode-icon">书</span>
+          <div><h3>สอนทีละคำ</h3><p>ดูจีน พินอิน คำอ่านไทย และกฎออกเสียง</p></div><b>เริ่มบทเรียน →</b>
+        </button>
+        <button class="mode-card review" data-go="review">
+          <span class="mode-no">02</span><span class="mode-icon">忆</span>
+          <div><h3>ทวนด้วยแฟลชการ์ด</h3><p>พลิกบัตร สุ่มคำ และแบ่งคำที่จำได้/ยังไม่แม่น</p></div><b>เริ่มทบทวน →</b>
+        </button>
+        <button class="mode-card quiz" data-go="quiz">
+          <span class="mode-no">03</span><span class="mode-icon">试</span>
+          <div><h3>ทดสอบความจำ</h3><p>คำศัพท์ ประโยคคู่สนทนา พินอิน และคำแปล</p></div><b>เริ่มทดสอบ →</b>
+        </button>
+      </div>
+
+      <div class="quick-stats">
+        <div><strong id="totalWords">0</strong><span>คำศัพท์</span></div>
+        <div><strong id="totalPhrases">0</strong><span>ประโยค</span></div>
+        <div><strong id="masteredCount">0</strong><span>จำได้แล้ว</span></div>
+        <div><strong id="bestScore">—</strong><span>คะแนนดีที่สุด</span></div>
+      </div>
+    </section>
+
+    <section id="learnView" class="view lesson-view">
+      <div class="view-head"><button class="back-btn" data-go="home">← กลับ</button><div><span class="eyebrow">โหมดสอน</span><h2>เรียนให้เข้าใจ แล้วค่อยจำ</h2></div></div>
+      <div class="category-tabs" id="learnTabs"></div>
+      <div class="lesson-layout">
+        <aside class="lesson-list" id="lessonList"></aside>
+        <article class="lesson-detail" id="lessonDetail"></article>
+      </div>
+    </section>
+
+    <section id="reviewView" class="view review-view">
+      <div class="view-head"><button class="back-btn" data-go="home">← กลับ</button><div><span class="eyebrow">โหมดทวน</span><h2>เห็นบ่อย ก็จำได้เอง</h2></div></div>
+      <div class="review-toolbar">
+        <div class="segmented" id="reviewFilter">
+          <button class="active" data-filter="all">ทั้งหมด</button><button data-filter="word">คำศัพท์</button><button data-filter="phrase">ประโยค</button><button data-filter="weak">ยังไม่แม่น</button>
+        </div>
+        <button class="shuffle-btn" id="shuffleBtn">↻ สุ่มใหม่</button>
+      </div>
+      <div class="review-progress"><span id="reviewCounter">1 / 1</span><i><b id="reviewBar"></b></i></div>
+      <div class="flash-scene">
+        <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="คลิกเพื่อพลิกบัตร">
+          <div class="flash-face flash-front" id="flashFront"></div>
+          <div class="flash-face flash-back" id="flashBack"></div>
+        </div>
+      </div>
+      <p class="flip-hint">แตะบัตรเพื่อดูเฉลย</p>
+      <div class="review-actions">
+        <button class="again-btn" id="againBtn">× ยังไม่แม่น</button>
+        <button class="speak-round" id="reviewSpeak">▶ ฟังเสียง</button>
+        <button class="know-btn" id="knowBtn">✓ จำได้แล้ว</button>
+      </div>
+    </section>
+
+    <section id="quizView" class="view quiz-view">
+      <div id="quizIntro" class="quiz-intro">
+        <button class="back-btn" data-go="home">← กลับ</button>
+        <div class="quiz-seal">试</div><span class="eyebrow">แบบทดสอบ</span>
+        <h2>พร้อมวัดความจำหรือยัง?</h2>
+        <p>ข้อสอบ 15 ข้อ สุ่มจากคำศัพท์และประโยคทั้งหมด<br>ตอบแล้วรู้ผลทันที พร้อมคำอ่านไทย</p>
+        <div class="quiz-options">
+          <label><input type="radio" name="quizMode" value="mix" checked><span><b>รวมทุกหมวด</b><small>คำศัพท์ + ประโยค</small></span></label>
+          <label><input type="radio" name="quizMode" value="word"><span><b>คำศัพท์ล้วน</b><small>จีน พินอิน ความหมาย</small></span></label>
+          <label><input type="radio" name="quizMode" value="phrase"><span><b>ประโยคล้วน</b><small>บทสนทนาและการใช้งาน</small></span></label>
+        </div>
+        <button class="primary-btn" id="startQuiz">เริ่มทำ 15 ข้อ <span>→</span></button>
+      </div>
+      <div id="quizGame" class="quiz-game hidden">
+        <div class="quiz-top"><button class="back-btn" id="quitQuiz">× ออกจากควิซ</button><span id="quizStep">ข้อ 1 / 15</span><span class="score-chip">คะแนน <b id="liveScore">0</b></span></div>
+        <div class="quiz-line"><i id="quizBar"></i></div>
+        <article class="question-card">
+          <span class="question-type" id="questionType"></span>
+          <h2 id="questionPrompt"></h2>
+          <button class="mini-sound hidden" id="questionSound">▶ ฟังเสียง</button>
+          <div class="answers" id="answers"></div>
+          <div class="feedback hidden" id="feedback"></div>
+          <button class="next-btn hidden" id="nextQuestion">ข้อต่อไป →</button>
+        </article>
+      </div>
+      <div id="quizResult" class="quiz-result hidden"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

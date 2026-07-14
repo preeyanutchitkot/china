@@ -1,0 +1,10 @@
+{
+  "name": "red-chinese-classroom",
+  "version": "1.0.0",
+  "private": true,
+  "description": "เว็บสอน ทบทวน และทดสอบคำศัพท์ภาษาจีน",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "node -e \"console.log('Static site: no build step required')\""
+  }
+}
