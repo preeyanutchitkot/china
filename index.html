@@ -83,6 +83,8 @@
 
     <section id="learnView" class="view lesson-view">
       <div class="view-head"><button class="back-btn" data-go="home">← กลับ</button><div><span class="eyebrow">โหมดสอน</span><h2>เรียนให้เข้าใจ แล้วค่อยจำ</h2></div></div>
+      <div class="lesson-tabs" id="learnLessonTabs"></div>
+      <div class="lesson-overview" id="lessonOverview"></div>
       <div class="category-tabs" id="learnTabs"></div>
       <div class="lesson-layout">
         <aside class="lesson-list" id="lessonList"></aside>
@@ -92,6 +94,10 @@
 
     <section id="reviewView" class="view review-view">
       <div class="view-head"><button class="back-btn" data-go="home">← กลับ</button><div><span class="eyebrow">โหมดทวน</span><h2>เห็นบ่อย ก็จำได้เอง</h2></div></div>
+      <div class="review-category-block">
+        <span class="eyebrow">เลือกบทเรียน</span>
+        <div class="lesson-tabs compact" id="reviewLessonTabs"></div>
+      </div>
       <div class="review-category-block">
         <span class="eyebrow">เลือกหมวดแฟลชการ์ด</span>
         <div class="category-tabs review-category-tabs" id="reviewCategoryTabs"></div>
@@ -124,6 +130,7 @@
         <h2>พร้อมวัดความจำหรือยัง?</h2>
         <p>เลือกหมวด จำนวนข้อ และรูปแบบได้เอง<br>จะฝึกสั้น ๆ หรือทดสอบยาวครบทุกคำก็ได้</p>
         <div class="quiz-builder">
+          <label><span>บทเรียน</span><select id="quizLesson"></select></label>
           <label><span>หมวดบทเรียน</span><select id="quizCategory"></select></label>
           <label><span>จำนวนข้อ</span><select id="quizAmount">
             <option value="10">10 ข้อ</option><option value="20">20 ข้อ</option>
@@ -158,6 +165,7 @@
 
   <div class="toast" id="toast"></div>
   <script src="analytics.js"></script>
+  <script src="lessons.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
