@@ -63,12 +63,16 @@
           <span class="mode-no">01</span><span class="mode-icon">书</span>
           <div><h3>สอนทีละคำ</h3><p>ดูจีน พินอิน คำอ่านไทย และกฎออกเสียง</p></div><b>เริ่มบทเรียน →</b>
         </button>
+        <button class="mode-card pronounce" data-go="pronunciation">
+          <span class="mode-no">02</span><span class="mode-icon">音</span>
+          <div><h3>สอนออกเสียงพินอิน</h3><p>ฝึกเสียงต้น สระ วรรณยุกต์ วิธีวางปาก และฟังตัวอย่าง</p></div><b>เริ่มฝึกออกเสียง →</b>
+        </button>
         <button class="mode-card review" data-go="review">
-          <span class="mode-no">02</span><span class="mode-icon">忆</span>
+          <span class="mode-no">03</span><span class="mode-icon">忆</span>
           <div><h3>ทวนด้วยแฟลชการ์ด</h3><p>พลิกบัตร สุ่มคำ และแบ่งคำที่จำได้/ยังไม่แม่น</p></div><b>เริ่มทบทวน →</b>
         </button>
         <button class="mode-card quiz" data-go="quiz">
-          <span class="mode-no">03</span><span class="mode-icon">试</span>
+          <span class="mode-no">04</span><span class="mode-icon">试</span>
           <div><h3>ทดสอบความจำ</h3><p>คำศัพท์ ประโยคคู่สนทนา พินอิน และคำแปล</p></div><b>เริ่มทดสอบ →</b>
         </button>
       </div>
@@ -79,6 +83,13 @@
         <div><strong id="masteredCount">0</strong><span>จำได้แล้ว</span></div>
         <div><strong id="bestScore">—</strong><span>คะแนนดีที่สุด</span></div>
       </div>
+    </section>
+
+    <section id="pronunciationView" class="view pronunciation-view">
+      <div class="view-head"><button class="back-btn" data-go="home">← กลับ</button><div><span class="eyebrow">พินอิน · 拼音</span><h2>ฝึกออกเสียงจีนให้ชัดตั้งแต่ต้น</h2></div></div>
+      <div class="pronounce-intro"><div><b>พินอิน 1 พยางค์</b><strong>เสียงต้น + สระ + วรรณยุกต์</strong><p>เช่น <em>h + ao + ˇ = hǎo</em> ค่อย ๆ ฝึกทีละส่วน แล้วจึงรวมเป็นหนึ่งพยางค์</p></div><button data-pronounce="好">▶ ฟัง hǎo</button></div>
+      <div class="lesson-tabs compact" id="pronunciationLessonTabs"></div>
+      <div id="pronunciationContent"></div>
     </section>
 
     <section id="learnView" class="view lesson-view">
@@ -166,6 +177,7 @@
   <div class="toast" id="toast"></div>
   <script src="analytics.js"></script>
   <script src="lessons.js"></script>
+  <script src="pinyin.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
